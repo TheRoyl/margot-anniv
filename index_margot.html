@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joyeux anniversaire Margot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600;800&display=swap">
+<style>
+/* VOICE: tendre, joyeux, complice entre meilleurs potes
+   IDEA: un vrai paquet cadeau qu'on déballe du bout du doigt
+   PICTURE: le cadeau puis le gâteau, grands, au centre de l'écran
+   COLOUR and TYPE: fond rose framboise, cadeau rouge + ruban or, confettis turquoise ; Pacifico + Nunito
+   LAYOUT: une seule scène plein écran, pensée téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#ffe1ea,#2b0d1b);--ink:light-dark(#4a0f27,#ffe8ef);--red:#e63946;--red2:#b5202e;--gold:#ffb703;--teal:#2ec4b6;--cream:#fff4e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 30%,light-dark(#fff3f6,#45152c),var(--bg));color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.stage{min-height:100%;display:grid;place-items:center;padding:24px 16px;text-align:center}
+.wrap{display:grid;justify-items:center;gap:18px;width:100%;max-width:440px}
+.hint{font-weight:800;font-size:18px;margin:0;opacity:.85;animation:pulse 1.6s ease-in-out infinite}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,10vw,52px);line-height:1.15;margin:0;text-wrap:balance;color:light-dark(#c9184a,#ff8fab)}
+.msg{margin:0;max-width:34ch;font-size:17px}
+/* cadeau */
+.gift{position:relative;width:min(64vw,250px);aspect-ratio:1/1;border:0;background:none;padding:0;cursor:pointer;animation:wiggle 2.4s ease-in-out infinite}
+.gift:focus-visible{outline:3px solid var(--teal);outline-offset:8px;border-radius:12px}
+.box{position:absolute;left:6%;right:6%;bottom:0;height:68%;background:linear-gradient(90deg,var(--red2),var(--red) 30%,var(--red) 70%,var(--red2));border-radius:6px 6px 10px 10px;box-shadow:0 18px 30px -12px rgba(120,0,30,.5)}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;transform:translateX(-50%);background:linear-gradient(90deg,#e59a00,var(--gold),#e59a00)}
+.lid{position:absolute;left:0;right:0;top:20%;height:18%;background:linear-gradient(90deg,var(--red2),#f04b58 40%,var(--red));border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s}
+.lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;transform:translateX(-50%);background:linear-gradient(90deg,#e59a00,var(--gold),#e59a00)}
+.bow{position:absolute;left:50%;bottom:92%;width:60%;height:70%;transform:translateX(-50%)}
+.bow i{position:absolute;bottom:0;width:46%;height:80%;border:12px solid var(--gold);border-radius:50% 50% 10% 50%;}
+.bow i:first-child{left:4%;transform:rotate(-28deg);transform-origin:bottom right}
+.bow i:last-child{right:4%;transform:rotate(28deg) scaleX(-1);transform-origin:bottom left}
+.bow b{position:absolute;left:50%;bottom:-6%;width:20%;aspect-ratio:1;transform:translateX(-50%);background:#f5a300;border-radius:40%}
+.opened .gift{animation:none;cursor:default}
+.opened .lid{transform:translate(30%,-130vh) rotate(160deg);opacity:0}
+.opened .box{animation:drop .7s .35s ease-in forwards}
+/* gâteau */
+.cake-scene{display:none;position:relative;width:min(78vw,320px)}
+.opened .cake-scene{display:block;animation:rise .9s .55s cubic-bezier(.2,1.4,.4,1) both}
+.cake-scene svg{display:block;width:100%;height:auto;overflow:visible}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite alternate}
+.flame:nth-of-type(2n){animation-duration:.42s}
+.out .flame{animation:none;opacity:0;transition:opacity .3s}
+.smoke{opacity:0}
+.out .smoke{animation:smoke 1.6s ease-out forwards}
+.texts{display:none;gap:10px;justify-items:center}
+.opened .texts{display:grid;animation:fade .8s 1.2s both}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button.act{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 6px 16px -6px rgba(200,0,40,.6)}
+button.act.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button.act:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wish{font-weight:800;min-height:1.5em;margin:0;color:light-dark(#0f7d73,#7fe3d8)}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes drop{to{transform:translateY(40px) scale(.6);opacity:0}}
+@keyframes rise{from{transform:translateY(60px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main class="stage" id="stage">
+  <div class="wrap">
+    <p class="hint" id="hint">Margot, j'ai un truc pour toi… touche le cadeau 🎁</p>
+    <button class="gift" id="gift" aria-label="Ouvrir le cadeau">
+      <span class="box"></span>
+      <span class="lid"><span class="bow"><i></i><i></i><b></b></span></span>
+    </button>
+    <div class="cake-scene" id="cake" role="button" tabindex="0" aria-label="Souffler les bougies">
+      <svg viewBox="0 0 320 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="#f7a8c0"/><stop offset=".5" stop-color="#ffc6d6"/><stop offset="1" stop-color="#f08fae"/></linearGradient>
+          <linearGradient id="t2" x1="0" x2="1"><stop offset="0" stop-color="#8a4b2e"/><stop offset=".5" stop-color="#a8613d"/><stop offset="1" stop-color="#7a3f25"/></linearGradient>
+          <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffc300"/><stop offset="1" stop-color="#ff6b00"/></radialGradient>
+        </defs>
+        <ellipse cx="160" cy="282" rx="150" ry="14" fill="rgba(0,0,0,.18)"/>
+        <ellipse cx="160" cy="272" rx="148" ry="16" fill="#e9e3ef"/>
+        <!-- étage bas -->
+        <rect x="40" y="180" width="240" height="88" rx="12" fill="url(#t2)"/>
+        <ellipse cx="160" cy="182" rx="120" ry="16" fill="#9b5634"/>
+        <path d="M40 186 q0 -18 120 -18 q120 0 120 18 v14 q-10 14 -20 0 q-10 20 -22 0 q-12 16 -24 0 q-12 22 -26 0 q-12 14 -24 0 q-12 20 -26 0 q-12 14 -24 0 q-12 18 -24 0 q-10 12 -18 0 z" fill="var(--cream)"/>
+        <g fill="#e63946"><circle cx="80" cy="236" r="6"/><circle cx="130" cy="244" r="6"/><circle cx="190" cy="244" r="6"/><circle cx="240" cy="236" r="6"/></g>
+        <!-- étage haut -->
+        <rect x="80" y="110" width="160" height="78" rx="10" fill="url(#t1)"/>
+        <path d="M80 116 q0 -16 80 -16 q80 0 80 16 v12 q-8 12 -16 0 q-8 16 -18 0 q-10 12 -20 0 q-10 18 -22 0 q-10 12 -20 0 q-10 16 -20 0 q-8 10 -14 0 z" fill="#fff"/>
+        <g fill="var(--gold)"><rect x="104" y="150" width="8" height="3" rx="1.5" transform="rotate(30 108 151)"/><rect x="140" y="162" width="8" height="3" rx="1.5" transform="rotate(-20 144 163)"/><rect x="176" y="148" width="8" height="3" rx="1.5" transform="rotate(50 180 149)"/><rect x="208" y="164" width="8" height="3" rx="1.5" transform="rotate(-40 212 165)"/></g>
+        <g fill="var(--teal)"><rect x="122" y="140" width="8" height="3" rx="1.5" transform="rotate(-30 126 141)"/><rect x="194" y="170" width="8" height="3" rx="1.5" transform="rotate(20 198 171)"/></g>
+        <!-- bougies -->
+        <g id="candles">
+          <g><rect x="113" y="66" width="10" height="42" rx="3" fill="#fff"/><path d="M113 74 l10 -6 M113 86 l10 -6 M113 98 l10 -6" stroke="#2ec4b6" stroke-width="3"/><line x1="118" y1="66" x2="118" y2="60" stroke="#333" stroke-width="2"/></g>
+          <g><rect x="155" y="58" width="10" height="50" rx="3" fill="#fff"/><path d="M155 66 l10 -6 M155 78 l10 -6 M155 90 l10 -6 M155 102 l10 -6" stroke="#e63946" stroke-width="3"/><line x1="160" y1="58" x2="160" y2="52" stroke="#333" stroke-width="2"/></g>
+          <g><rect x="197" y="66" width="10" height="42" rx="3" fill="#fff"/><path d="M197 74 l10 -6 M197 86 l10 -6 M197 98 l10 -6" stroke="#ffb703" stroke-width="3"/><line x1="202" y1="66" x2="202" y2="60" stroke="#333" stroke-width="2"/></g>
+        </g>
+        <g id="flames">
+          <path class="flame" d="M118 62 c-7 -8 -2 -18 0 -24 c2 6 7 16 0 24z" fill="url(#fl)"/>
+          <path class="flame" d="M160 54 c-7 -8 -2 -18 0 -24 c2 6 7 16 0 24z" fill="url(#fl)"/>
+          <path class="flame" d="M202 62 c-7 -8 -2 -18 0 -24 c2 6 7 16 0 24z" fill="url(#fl)"/>
+        </g>
+        <g fill="#bbb"><circle class="smoke" cx="118" cy="50" r="5"/><circle class="smoke" cx="160" cy="42" r="5"/><circle class="smoke" cx="202" cy="50" r="5"/></g>
+      </svg>
+    </div>
+    <div class="texts">
+      <h1>Joyeux anniversaire Margot !</h1>
+      <p class="msg">À ma meilleure pote : merci d'être toi, d'être là, et de rire à toutes mes blagues (même les nulles). Que cette année te ressemble : pleine de fous rires et de belles surprises. Je t'aime fort ❤️</p>
+      <p class="wish" id="wish">Touche le gâteau pour souffler les bougies 🎂</p>
+      <div class="row">
+        <button class="act ghost" id="again">Rejouer</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+{
+const stage=document.getElementById('stage'),gift=document.getElementById('gift'),cake=document.getElementById('cake'),wish=document.getElementById('wish'),hint=document.getElementById('hint');
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cols=['#e63946','#ffb703','#2ec4b6','#ff8fab','#ffffff','#8338ec'];
+let parts=[],raf=0;
+const size=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const burst=(n,x,y)=>{
+  if(reduce)n=Math.round(n/4);
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:4+Math.random()*5,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.3,life:140+Math.random()*80,s:Math.random()<.3})}
+  if(!raf)raf=requestAnimationFrame(tick)};
+const tick=()=>{
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life-->0&&p.y<innerHeight+40);
+  for(const p of parts){p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.globalAlpha=Math.min(1,p.life/40);
+    if(p.s){ctx.beginPath();ctx.arc(0,0,p.r*.6,0,7);ctx.fill()}else ctx.fillRect(-p.r/2,-p.r,p.r,p.r*2);ctx.restore()}
+  raf=parts.length?requestAnimationFrame(tick):0};
+const open=()=>{
+  if(stage.classList.contains('opened'))return;
+  const b=gift.getBoundingClientRect();
+  stage.classList.add('opened');hint.style.display='none';
+  burst(160,b.left+b.width/2,b.top+b.height/2);
+  setTimeout(()=>{burst(90,innerWidth*.15,innerHeight*.4);burst(90,innerWidth*.85,innerHeight*.4)},700);
+  setTimeout(()=>{gift.style.display='none'},1100)};
+gift.addEventListener('click',open);
+let blown=false;
+const blow=()=>{
+  if(blown)return;blown=true;cake.classList.add('out');
+  wish.textContent='Fais un vœu… ✨';
+  const b=cake.getBoundingClientRect();
+  setTimeout(()=>{burst(140,b.left+b.width/2,b.top+b.height*.2);wish.textContent='Ton vœu va se réaliser, c\'est sûr 🥳'},900)};
+cake.addEventListener('click',blow);
+cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+document.getElementById('again').addEventListener('click',()=>{
+  stage.classList.remove('opened');cake.classList.remove('out');blown=false;
+  gift.style.display='';hint.style.display='';wish.textContent='Touche le gâteau pour souffler les bougies 🎂'});
+}
+</script>
+</body>
+</html>
